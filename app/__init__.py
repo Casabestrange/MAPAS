@@ -26,8 +26,11 @@ def create_app():
         from .main import models
         from .auth import models as auth_models
         from .auth import routes as auth_routes
+        from .quiz import routes as quiz_routes
+        from .quiz import models as quiz_models
         app.register_blueprint(main_routes.main_bp)
         app.register_blueprint(auth_routes.auth_bp)
+        app.register_blueprint(quiz_routes.quiz_bp)
 
         db.create_all() 
 
