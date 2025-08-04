@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Proyecto Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Mi App Web</h1>
+        <nav>
+            <a href="{{ url_for('main.hola') }}">Inicio</a>
+            <a href="{{ url_for('main.about') }}">Sobre Nosotros</a>
+            <a href="{{url_for('main.contact')}}"> Contacto</a>
+            <a href="{{url_for('main.payments')}}">Online Payments</a>
+            <a href="{{url_for('main.blog')}}">Blog</a>
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+    {% else %}
+        <a href="{{ url_for('auth.login') }}">Iniciar Sesión</a>
+        <a href="{{ url_for('auth.register') }}">Registrarse</a>
+    {% endif %}
+        </nav>
+    </header>
+    <main>
+          {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li style="color: red;">{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    {% endwith %}
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2025 Mi Proyecto</p>
+    </footer>
+</body>
+</html>

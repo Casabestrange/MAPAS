@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Nuestro Blog</h2>
+{% if current_user.is_authenticated %}
+    <p><a href="{{url_for('main.new_post')}}">Crear nuevo post</a></p>
+{% endif %}
+<hr>
+    {%for post in posts %}
+     <article>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.content }}</p>
+        {%if current_user.is_authenticated %}   
+            <a href="{{ url_for('main.edit_post', post_id=post.id) }}" class="btn">Editar</a>
+        {% endif %}
+        {% if current_user.is_authenticated %} 
+            <form action="{{ url_for('main.delete_post', post_id=post.id) }}" method="POST" style="display:inline; "class="btn">
+                <input type="submit" value="Eliminar">
+        {% endif %}        
+        </form>  <hr> </article>
+    {% else %}
+        <p>aun no hay posts en el blog</p>
+
+    {% endfor %}
+
+{% endblock %}
