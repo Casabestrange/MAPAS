@@ -2,5 +2,5 @@
 {% block content %}
 <h2>Cuestionario de elegibilidad</h2>
 <p> Este Cuestionario te ayudara a determinar tu elegibilidad ¡comencemos!</p>
-<a href="#" class="btn"> empezar cuestioanrio</a> 
+<a href="{{url_for("quiz.show_question", question_id = 1)}}" class = "btn btn-primary btn-lg">Empezar Cuestionario</a>
 {%  endblock %}

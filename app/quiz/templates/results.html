@@ -1,0 +1,9 @@
+{% extends "base.html"%}
+{% block content%}
+<h2> resultados del Cuestionario</h2>
+<div class="card">
+    <h4>tu puntaje final: {{ score }}</h4>
+    <p>{{ resultado }}</p>
+    <a href="{{url_for("quiz.start_quiz")}}" class="btn"> Realizar de nuevo </a>
+</div>
+{% endblock %}

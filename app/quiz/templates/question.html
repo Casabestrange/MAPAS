@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>{{ pregunta.text }}</h2>
+
+    <form method="POST" action="">
+        {{ form.hidden_tag() }}
+        
+        <div style="margin-bottom: 20px;">
+            {% for subfield in form.choice %}
+                <p>{{ subfield }} {{ subfield.label.text }}</p>
+            {% endfor %}
+        </div>
+
+        {{ form.submit(class_='btn') }}
+    </form>
+{% endblock %}
