@@ -2,39 +2,52 @@
 {% set hide_layout = True %}
 
 {% block content %}
-<h2>Registro de usuarios</h2>
-<form action="" method="post">
-{{ form.hidden_tag() }}
-<p>
-    {{ form.username.label }} <br>
-    {{ form.username(size=35) }}
-    {% for error in form.username.errors %}
-    <span style="color: red;">{{ error }}</span>
-    {% endfor %}
-</p>
+<div class="fullscreen-container">
+    <div class="login-form-container form-container-wide">
+        <h1 class="text-center mb-4">Registrarse</h1>
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            
+            <div class="mb-3">
+                {{ form.username.label(class="form-label") }}
+                {{ form.username(class="form-control form-control-lg") }}
+                {% for error in form.username.errors %}
+                    <span class="text-danger small">[{{ error }}]</span>
+                {% endfor %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control form-control-lg") }}
+                {% for error in form.email.errors %}
+                    <span class="text-danger small">[{{ error }}]</span>
+                {% endfor %}
+            </div>
 
-<p>
-    {{ form.email.label }}
-    {{ form.email(size=35)}}
-    {% for error in form.email.errors %}
-    <span style="color: red;">{{ error }}</span>
-    {% endfor %}
-</p>
+            <div class="mb-3">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control form-control-lg") }}
+                {% for error in form.password.errors %}
+                    <span class="text-danger small">[{{ error }}]</span>
+                {% endfor %}
+            </div>
 
-<p>
-    {{ form.password.label }}
-    {{ form.password(size = 35) }}
-    {% for error in form.password.errors %}
-    <span style="color: red;">{{ error }}</span>
-    {% endfor %}
-</p>
-<p>
-    {{ form.password2.label}}
-    {{ form.password2(size=35)}}
-    {% for error in form.password2.errors %}
-    <span style="color: red;">{{ error }}</span>
-    {% endfor %}
-</p>
-<p>{{ form.submit() }}</p>
-</form>
+            <div class="mb-3">
+                {{ form.password2.label(class="form-label") }}
+                {{ form.password2(class="form-control form-control-lg") }}
+                {% for error in form.password2.errors %}
+                    <span class="text-danger small">[{{ error }}]</span>
+                {% endfor %}
+            </div>
+            
+            <div class="d-grid mt-4">
+                {{ form.submit(class="btn btn-custom btn-lg") }}
+            </div>
+
+            <div class="mt-4 text-center">
+                <p>¿Ya tienes cuenta? <a href="{{ url_for('auth.login') }}">Inicia Sesión</a></p>
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}

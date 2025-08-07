@@ -2,28 +2,30 @@
 {% set hide_layout = True %}
 
 {% block content %}
-<div class="login-form-container">
-    <h1 class="text-center mb-4">Iniciar Sesión</h1>
-    <form method="POST" action="">
-        {{ form.hidden_tag() }}
-        <div class="mb-3">
-            {{ form.email.label(class="form-label") }}
-            {{ form.email(class="form-control form-control-lg") }}
-        </div>
-        <div class="mb-3">
-            {{ form.password.label(class="form-label") }}
-            {{ form.password(class="form-control form-control-lg") }}
-        </div>
-        <div class="mb-3 form-check">
-            {{ form.remember_me(class="form-check-input") }}
-            {{ form.remember_me.label(class="form-check-label") }}
-        </div>
-        <div class="d-grid mt-4">
-            {{ form.submit(class="btn btn-custom btn-lg") }}
-        </div>
-        <div class="mt-4 text-center">
-            <p>¿No tienes cuenta? <a href="{{ url_for('auth.register') }}">Regístrate</a></p>
-        </div>
-    </form>
+<div class="fullscreen-container">
+    <div class="login-form-container">
+        <h1 class="text-center mb-4">Iniciar Sesión</h1>
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+                {{ form.email.label(class="form-label") }}
+                {{ form.email(class="form-control form-control-lg") }}
+            </div>
+            <div class="mb-3">
+                {{ form.password.label(class="form-label") }}
+                {{ form.password(class="form-control form-control-lg") }}
+            </div>
+            <div class="mb-3 form-check">
+                {{ form.remember_me(class="form-check-input") }}
+                {{ form.remember_me.label(class="form-check-label") }}
+            </div>
+            <div class="d-grid mt-4">
+                {{ form.submit(class="btn btn-custom btn-lg") }}
+            </div>
+            <div class="mt-4 text-center">
+                <p>¿No tienes cuenta? <a href="{{ url_for('auth.register') }}">Regístrate</a></p>
+            </div>
+        </form>
+    </div>
 </div>
 {% endblock %}

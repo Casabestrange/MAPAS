@@ -1,3 +1,8 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 /* --- ESTILOS GENERALES PARA TODO EL SITIO --- */
 body {
     font-family: sans-serif;
@@ -7,21 +12,24 @@ body {
     line-height: 1.6;
 }
 
-/* Nuevo estilo para el body en páginas de pantalla completa */
-.fullscreen-bg {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
+/* ESTA REGLA AHORA SOLO PONE EL FONDO EN EL BODY */
+body.fullscreen-bg {
     color: #fff;
-
-    /* El fondo degradado estilo Spotify */
     background-color: #121212;
     background-image: radial-gradient(
         ellipse 80% 70% at top left,
         rgba(230, 126, 34, 0.15),
         #121212 75%
     );
+}
+
+/* ESTA NUEVA CLASE SE ENCARGA DE CENTRAR EL CONTENIDO */
+.fullscreen-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh; /* Usamos min-height para más flexibilidad */
+    padding: 2rem;
 }
 
 /* --- ESTILO PARA LA TARJETA DEL FORMULARIO --- */
@@ -76,4 +84,135 @@ body {
     color: #fff;
     transform: translateY(-3px); /* El "mini salto" */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para realzar el salto */
+}
+
+/* Clase modificadora para hacer más ancha la tarjeta de registro */
+.form-container-wide {
+    max-width: 550px !important;
+      
+}
+/*//////////////////////////////////////////////////////////////////////////////////////////////////////
+/* --- Estilos para la Hero Section de la Página de Inicio --- */
+.hero-section {
+    position: relative; /* Necesario para posicionar los elementos hijos (el texto y la capa) */
+    height: 100vh; /* Ocupa el 75% de la altura de la pantalla */
+
+    /* --- ¡CAMBIA ESTA URL POR LA IMAGEN QUE QUIERAS! --- */
+    /* Busca imágenes de ciudades o edificios en https://unsplash.com/ */
+    background-image: url("https://images.unsplash.com/photo-1748279944004-f1d733dc711b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+
+    background-size: cover; /* Hace que la imagen cubra todo el div */
+    background-position: center; /* Centra la imagen */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-attachment: fixed;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Capa negra con 50% de opacidad */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.hero-title-top {
+    font-size: 1.75rem;
+    font-weight: 400; /* Peso normal */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-title-main {
+    font-size: 5rem;
+    font-weight: 700; /* Negrita */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0.5rem 0; /* Espacio vertical */
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    font-weight: 300; /* Ligero */
+    margin-bottom: 2rem;
+}
+
+.about-us {
+    position: relative; /* Necesario para posicionar los elementos hijos (el texto y la capa) */
+    
+    /* --- ¡CAMBIA ESTA URL POR LA IMAGEN QUE QUIERAS! --- */
+    /* Busca imágenes de ciudades o edificios en https://unsplash.com/ */
+    background-image: url("https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+
+    background-position: right; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-attachment: fixed;
+}
+
+/* --- Estilos para la Sección de Servicios --- */
+.services-section {
+    background-color: #212529; /* Un color oscuro de Bootstrap */
+}
+
+.service-link {
+    color: white;
+    text-decoration: none;
+    transition: transform 0.2s ease-in-out;
+    display: block; /* Para que el área del enlace ocupe toda la columna */
+}
+
+.service-link:hover {
+    color: white;
+    transform: translateY(-5px); /* Pequeño salto al pasar el ratón */
+}
+
+.service-icon {
+    font-size: 4rem; /* Controla el tamaño del icono */
+    color: #d4ac6e;  /* Un color dorado/beige similar al ejemplo */
+}
+
+/* Clase reutilizable para secciones de altura casi completa */
+.section-full-height {
+    min-height: 120vh; /* Ocupa al menos el 85% de la altura de la pantalla */
+    display: flex;
+    align-items: center; /* Centra el contenido verticalmente */
+    padding-top: 5rem;   /* Añade espacio superior */
+    padding-bottom: 5rem;/* Añade espacio inferior */
+   
+}/* --- Estilos para la Animación de Entrada --- */
+
+/* --- Estilos para la Animación de Entrada (NUEVA VERSIÓN CON ZOOM) --- */
+
+/* El estado inicial de las secciones: invisibles y un poco más pequeñas */
+.fade-in-section {
+    opacity: 0;
+    transform: scale(0.9); /* <-- CAMBIO: Empieza al 90% de su tamaño */
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* El estado final: visible y en su tamaño original */
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: scale(1); /* <-- CAMBIO: Vuelve a su tamaño normal (100%) */
+}
+
+/* Clase para añadir espacio a la izquierda de la imagen en la sección 'About Us' */
+.about-us-image-col {
+    padding-left: 12rem; /* <-- Puedes ajustar este valor */
+}
+
+.inmigration-content {
+    position: relative;
+    z-index: 2;
+    color: black;
 }
