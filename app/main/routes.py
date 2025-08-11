@@ -1,8 +1,10 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, flash
 from app import db
 from .models import Post
-from .forms import NewPostForm
+from .forms import NewPostForm, ContactForm
 from flask_login import login_required
+from flask_mail import Message 
+from app import mail
 
 main_bp = Blueprint('main', __name__)
 
@@ -14,13 +16,43 @@ def hola():
 def about():
     return render_template("about.html")
 
-@main_bp.route("/contact")
+@main_bp.route("/contact", methods=["GET", "POST"])
 def contact():
-    return render_template("/contact.html")
+    form=ContactForm()
+    if form.validate_on_submit():
+        msg = Message('New Message from your Website Contact Form',
+                      sender=form.email.data, # El email del remitente
+                      recipients=['jesusdavid12infinix@gmail.com']) 
+        msg.body = f"""
+        From: {form.name.data} <{form.email.data}>
 
-@main_bp.route("/payments")
-def payments():
-    return render_template("/payments.html")
+        Message:
+        {form.message.data}
+        """
+        mail.send(msg)
+        flash("Thank you for your message. We will get back to you shortly!")
+        return redirect(url_for("main.contact"))
+    return render_template("contact.html", title="Contact us", page_title="Contact", form=form)
+
+@main_bp.route("/services")
+def services():
+     return render_template('services.html', title='Services', page_title='Services')
+
+@main_bp.route('/study')
+def study():
+    return render_template('study.html', title='Study in Canada', page_title='Study')
+
+@main_bp.route("/work")
+def work():
+    return render_template("work.html", title="Work in Canada", page_title="Work")
+
+@main_bp.route("/travel")
+def travel():
+    return render_template("travel.html", title="Travel in Canada", page_title="Travel")
+
+@main_bp.route("/inmigrate")
+def inmigrate():
+    return render_template("inmigrate.html", title="Permanent Residency", page_title="Inmigrate")
 
 @main_bp.route("/blog")
 def blog():
@@ -62,6 +94,7 @@ def edit_post(post_id):
     form.content.data = post.content
     
     return render_template("edit_post.html", form=form)
+
 
 
     

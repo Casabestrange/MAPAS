@@ -1,218 +1,915 @@
-*,
-*::before,
-*::after {
+/* =================================================================== */
+/* CSS FINAL, LIMPIO Y CONSOLIDADO                                     */
+/* =================================================================== */
+
+/* --- 1. PALETA DE COLORES Y CONFIGURACIÓN GLOBAL --- */
+:root {
+    --color-fondo: #f8f9fa;
+    --color-superficie: #ffffff;
+    --color-texto-principal: #283646;
+    --color-texto-secundario: #5c6c7d;
+    --color-acento-primario: #661726;
+    --color-acento-hover: #852033;
+    --color-borde: #dee2e6;
+}
+
+*, *::before, *::after {
     box-sizing: border-box;
 }
-/* --- ESTILOS GENERALES PARA TODO EL SITIO --- */
+
 body {
     font-family: sans-serif;
-    /* Fondo gris claro para las páginas normales (no afectará al login) */
-    background-color: #f8f9fa; 
-    color: #333;
+    background-color: var(--color-fondo);
+    color: var(--color-texto-principal);
     line-height: 1.6;
+    /* LA SOLUCIÓN DEFINITIVA PARA LA BARRA DE SCROLL */
+    overflow-x: hidden;
+}
+.text-body {
+    font-size: 0.95rem;
+    color: var(--color-texto-secundario);
 }
 
-/* ESTA REGLA AHORA SOLO PONE EL FONDO EN EL BODY */
+/* El estilo para los párrafos de introducción se mantiene, es independiente */
+.lead {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--color-texto-principal);
+}
+main {
+    padding-top: 2rem; /* 64px de espacio */
+}
+
+/* 2. ANULACIÓN: Si la página tiene la clase 'homepage', quitamos ese espaciado */
+.homepage main {
+    padding-top: 0;
+}
+
+/* 1. Fondo oscuro con degradado vinotinto */
 body.fullscreen-bg {
-    color: #fff;
-    background-color: #121212;
-    background-image: radial-gradient(
-        ellipse 80% 70% at top left,
-        rgba(230, 126, 34, 0.15),
-        #121212 75%
+    color: var(--color-texto-principal);
+    background-color: #0c0c0c; /* Usamos un negro sutil en lugar del azul */
+    
+    /* Un degradado lineal más dramático desde una esquina */
+    background-image: linear-gradient(
+        135deg, /* Dirección: desde la esquina superior izquierda a la inferior derecha */
+        rgba(102, 23, 38, 0.5), /* Tu vinotinto (--color-acento-primario) con 50% de opacidad */
+        #0c0c0c 60% /* El degradado se completa al 60% para que el negro predomine */
     );
-}
-
-/* ESTA NUEVA CLASE SE ENCARGA DE CENTRAR EL CONTENIDO */
-.fullscreen-container {
+    
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh; /* Usamos min-height para más flexibilidad */
-    padding: 2rem;
 }
 
-/* --- ESTILO PARA LA TARJETA DEL FORMULARIO --- */
+/* 2. Contenedor del formulario (la tarjeta) */
 .login-form-container {
     width: 100%;
-    max-width: 450px; /* Un poco más ancho como pediste */
+    max-width: 600px;
+    min-width: 450px;
     padding: 2.5rem;
-    background-color: #1e1e1e; /* Fondo de la tarjeta un poco más claro */
-    border-radius: 8px;
-    border: 1px solid #333; /* Borde sutil gris oscuro */
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5); /* Sombra pronunciada */
+    
+    /* Fondo blanco semitransparente para un efecto "glassmorphism" o "vidrio esmerilado" */
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px); /* Desenfoque del fondo detrás de la tarjeta */
+    
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borde sutil */
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+.form-container-wide {
+    min-width: 550px;
+    max-width: 600px;
+}
+/* 3. Estilo para los títulos (Iniciar Sesión, Registrarse) */
+.login-form-container h1 {
+    color: var(--color-texto-principal); /* Título en azul oscuro corporativo */
+    font-weight: 700;
 }
 
-/* Campos de texto en el formulario de login */
+/* 4. Estilo para las etiquetas (Email, Contraseña, etc.) */
+.login-form-container .form-label {
+    color: var(--color-texto-secundario); /* Texto secundario (gris azulado) */
+}
+
+/* 5. Estilo para los campos de texto (inputs) */
 .login-form-container .form-control {
-    background-color: #333;
-    border: 1px solid #555;
-    color: #fff;
+    background-color: var(--color-superficie); /* Fondo blanco */
+    border: 1px solid var(--color-borde);
+    color: var(--color-texto-principal); /* Texto azul oscuro */
 }
 
 .login-form-container .form-control:focus {
-    background-color: #444;
-    border-color: #e67e22; /* Borde naranja al seleccionar */
-    color: #fff;
-    box-shadow: none;
+    border-color: var(--color-acento-primario);
+    box-shadow: 0 0 0 0.25rem rgba(102, 23, 38, 0.25);
 }
 
-/* Enlaces dentro del formulario de login */
-.login-form-container a {
-    color: #e67e22;
+/* 6. Estilo para el enlace final (¿No tienes cuenta?, etc.) */
+.login-form-container p a {
+    color: var(--color-acento-primario); /* Enlace en vinotinto */
+    font-weight: bold;
     text-decoration: none;
 }
-
-.login-form-container a:hover {
+.login-form-container p a:hover {
     text-decoration: underline;
 }
 
-
-/* --- ESTILO PARA EL BOTÓN PERSONALIZADO (NARANJA) --- */
-.btn-custom {
-    background-color: #e67e22;
-    border-color: #d35400;
-    color: #fff;
-    font-weight: bold;
-    border-radius: 5px;
-    transition: all 0.2s ease-in-out; /* Animación suave para todos los cambios */
-}
-
-.btn-custom:hover {
-    background-color: #d35400;
-    border-color: #e67e22;
-    color: #fff;
-    transform: translateY(-3px); /* El "mini salto" */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para realzar el salto */
-}
-
-/* Clase modificadora para hacer más ancha la tarjeta de registro */
-.form-container-wide {
-    max-width: 550px !important;
-      
-}
-/*//////////////////////////////////////////////////////////////////////////////////////////////////////
-/* --- Estilos para la Hero Section de la Página de Inicio --- */
-.hero-section {
-    position: relative; /* Necesario para posicionar los elementos hijos (el texto y la capa) */
-    height: 100vh; /* Ocupa el 75% de la altura de la pantalla */
-
-    /* --- ¡CAMBIA ESTA URL POR LA IMAGEN QUE QUIERAS! --- */
-    /* Busca imágenes de ciudades o edificios en https://unsplash.com/ */
-    background-image: url("https://images.unsplash.com/photo-1748279944004-f1d733dc711b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
-
-    background-size: cover; /* Hace que la imagen cubra todo el div */
-    background-position: center; /* Centra la imagen */
+.fullscreen-container {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    background-attachment: fixed;
+    align-items: center; /* Centra verticalmente en pantallas grandes */
+    justify-content: center; /* Centra horizontalmente */
+    min-height: 95vh;
+    padding: 2rem; /* Espaciado por defecto para escritorio */
 }
 
-.hero-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Capa negra con 50% de opacidad */
+/* --- Media Query para dispositivos móviles --- */
+/* Estas reglas se aplicarán SÓLO cuando el ancho de la pantalla sea 767px o menos */
+@media (max-width: 767px) {
+    .fullscreen-container {
+        /* En móvil, ya no forzamos el centrado vertical.
+           En su lugar, alineamos el formulario arriba y le damos un padding generoso. */
+        align-items: flex-start;
+        padding-top: 4rem;    /* <-- Más espacio arriba */
+        padding-bottom: 4rem; /* <-- Más espacio abajo */
+        padding-left: 1rem;   /* Menos espacio a los lados en pantallas pequeñas */
+        padding-right: 1rem;
+    }
 }
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    color: white;
-}
-
-.hero-title-top {
-    font-size: 1.75rem;
-    font-weight: 400; /* Peso normal */
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.hero-title-main {
-    font-size: 5rem;
-    font-weight: 700; /* Negrita */
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin: 0.5rem 0; /* Espacio vertical */
-}
-
-.hero-subtitle {
-    font-size: 1.25rem;
-    font-weight: 300; /* Ligero */
-    margin-bottom: 2rem;
-}
-
-.about-us {
-    position: relative; /* Necesario para posicionar los elementos hijos (el texto y la capa) */
-    
-    /* --- ¡CAMBIA ESTA URL POR LA IMAGEN QUE QUIERAS! --- */
-    /* Busca imágenes de ciudades o edificios en https://unsplash.com/ */
-    background-image: url("https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
-
-    background-position: right; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-attachment: fixed;
-}
-
-/* --- Estilos para la Sección de Servicios --- */
-.services-section {
-    background-color: #212529; /* Un color oscuro de Bootstrap */
-}
-
-.service-link {
-    color: white;
-    text-decoration: none;
-    transition: transform 0.2s ease-in-out;
-    display: block; /* Para que el área del enlace ocupe toda la columna */
-}
-
-.service-link:hover {
-    color: white;
-    transform: translateY(-5px); /* Pequeño salto al pasar el ratón */
-}
-
-.service-icon {
-    font-size: 4rem; /* Controla el tamaño del icono */
-    color: #d4ac6e;  /* Un color dorado/beige similar al ejemplo */
-}
-
-/* Clase reutilizable para secciones de altura casi completa */
-.section-full-height {
-    min-height: 120vh; /* Ocupa al menos el 85% de la altura de la pantalla */
-    display: flex;
-    align-items: center; /* Centra el contenido verticalmente */
-    padding-top: 5rem;   /* Añade espacio superior */
-    padding-bottom: 5rem;/* Añade espacio inferior */
-   
-}/* --- Estilos para la Animación de Entrada --- */
-
-/* --- Estilos para la Animación de Entrada (NUEVA VERSIÓN CON ZOOM) --- */
-
-/* El estado inicial de las secciones: invisibles y un poco más pequeñas */
-.fade-in-section {
+/* El botón .btn-custom ya está estilizado con el vinotinto, por lo que funcionará perfecto. */
+.slide-in-left,
+.slide-in-right {
     opacity: 0;
-    transform: scale(0.9); /* <-- CAMBIO: Empieza al 90% de su tamaño */
     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
-/* El estado final: visible y en su tamaño original */
-.fade-in-section.is-visible {
+/* Posición inicial para la animación que viene desde la izquierda */
+.slide-in-left {
+    transform: translateX(-100px);
+}
+
+/* Posición inicial para la animación que viene desde la derecha */
+.slide-in-right {
+    transform: translateX(100px);
+}
+
+/* Estado final (visible) que tu JavaScript activa cuando el elemento entra en pantalla */
+.slide-in-left.is-visible,
+.slide-in-right.is-visible {
     opacity: 1;
-    transform: scale(1); /* <-- CAMBIO: Vuelve a su tamaño normal (100%) */
+    transform: translateX(0);
+}
+/* --- 2. SECCIONES Y LAYOUTS --- */
+
+.section-full-height {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem 0;
 }
 
-/* Clase para añadir espacio a la izquierda de la imagen en la sección 'About Us' */
-.about-us-image-col {
-    padding-left: 12rem; /* <-- Puedes ajustar este valor */
-}
-
-.inmigration-content {
+/* Hero Section (Fondo de imagen) */
+.hero-section {
     position: relative;
-    z-index: 2;
-    color: black;
+    min-height: 120vh;
+    background-image: url("https://images.unsplash.com/photo-1734977547121-094788a6c4ff?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: white;
+    justify-content: center;
+}
+
+
+/* Estilo para el título principal, por ejemplo "Immigration Industry" */
+.hero-title-main {
+    font-size: 4.5rem; /* Tamaño grande y heroico */
+    font-weight: 700;  /* Letra en negrita */
+    text-transform: uppercase; /* Todo en mayúsculas */
+    letter-spacing: 2px; /* Un poco de espacio entre letras */
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* Estilo para los subtítulos o texto secundario en el hero */
+.hero-content .lead {
+    font-size: 1.25rem;
+    font-weight: 300;
+}
+.hero-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.hero-content {
+    position: relative; z-index: 2;
+}
+
+
+/* Estilo para el contenedor del enlace completo */
+.services-section .service-link {
+    text-decoration: none; /* Quitamos el subrayado por defecto */
+}
+
+/* Estilo para los iconos */
+.services-section .service-link .service-icon {
+    font-size: 4rem;                /* <-- Tamaño grande (puedes ajustarlo) */
+    color: var(--color-acento-hover);                  
+    transition: all 0.2s ease-in-out; /* Transición suave para el hover */
+    display: inline-block;          /* Asegura un buen comportamiento del icono */
+    margin-bottom: 0.75rem;         /* Espacio entre el icono y el texto */
+}
+
+/* Estilo para el texto debajo del icono */
+.services-section .service-link h4 {
+    color: var(--color-superficie); /* Asegura que el texto sea blanco */
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Efecto Hover para todo el componente */
+.services-section .service-link:hover .service-icon {
+    transform: scale(1.1);        /* Agranda el icono */
+    color: var(--color-superficie);               /* Lo hace un poco más brillante */
+}
+
+.services-section .service-link:hover h4 {
+    color: var(--color-superficie); /* El texto también cambia de color para un efecto cohesivo */
+}
+.services-section {
+    background-color: var(--color-texto-principal);
+    color: var(--color-superficie);
+}
+.services-section h2, .services-section .service-link {
+    color: var(--color-superficie);
+}
+.services-section .service-icon {
+    color: var(--color-acento-primario);
+}
+.services-section .service-link:hover {
+    color: var(--color-superficie);
+}
+
+/* Testimonials Section (Fondo Oscuro) */
+.testimonial-section {
+    background-color: var(--color-texto-principal);
+}
+.testimonial-section h2 {
+    color: var(--color-superficie);
+}
+
+
+/* --- 3. COMPONENTES --- */
+
+/* Botones */
+.btn-custom {
+    background-color: var(--color-acento-primario);
+    border-color: var(--color-acento-primario);
+    color: white;
+    font-weight: bold;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.2s ease-in-out;
+}
+.btn-custom:hover {
+    background-color: var(--color-acento-hover);
+    border-color: var(--color-acento-hover);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Línea de Acento */
+.accent-line {
+    width: 100px;
+    height: 4px;
+    background-color: var(--color-acento-primario);
+    border: none;
+    opacity: 1;
+    margin: 1.5rem auto;
+}
+
+/* Carrusel de Testimonios (Swiper) */
+.testimonial-slider {
+    padding-top: 60px;
+    padding-bottom: 50px;
+}
+.testimonial-slider .swiper-slide {
+    display: flex;
+    height: auto;
+    align-items: stretch;
+}
+.testimonial-slider .card {
+    flex-grow: 1;
+    position: relative;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 0.5rem;
+    color: var(--color-texto-principal);
+    padding: 55px 1rem 1rem 1rem;
+    box-sizing: border-box;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+.testimonial-img {
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--color-superficie);
+}
+.swiper-pagination-bullet-active {
+    background-color: var(--color-acento-primario);
+}
+
+/* --- MODIFICADOR PARA IMAGEN A LA DERECHA (Página de Inicio) --- */
+.image-on-right {
+    /* Mantenemos el estilo original que te gustaba */
+    padding-right: 0;
+    margin-right: -10vw;
+    padding-left: 8rem;
+}
+
+/* --- MODIFICADOR PARA IMAGEN A LA IZQUIERDA (Nueva Sección) --- */
+.image-on-left {
+    /* El nuevo estilo invertido */
+    padding-left: 5rem;
+    margin-left: -1vw;
+    padding-right: 0rem;
+    min-height: 100vh;
+}
+
+
+/* --- Barra Superior (Topbar) --- */
+/* =================================================================== */
+/* NUEVOS ESTILOS PARA HEADER Y NAVEGACIÓN                             */
+/* =================================================================== */
+
+/* --- Barra Superior (Topbar) - VERSIÓN FONDO OSCURO --- */
+.top-bar {
+    background-color: var(--color-texto-principal); /* <-- CAMBIO: Fondo azul oscuro corporativo */
+    color: rgba(255, 255, 255, 0.8); /* <-- NUEVO: Color de texto por defecto (blanco semitransparente) */
+    padding: 0.5rem 0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Borde sutil y claro para separar del navbar */
+}
+
+/* El texto que no es un enlace también debe ser claro */
+.top-bar .contact-info span {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.top-bar .contact-info a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8); /* <-- CAMBIO: Color de enlace blanco semitransparente */
+    transition: color 0.2s ease;
+}
+.top-bar .contact-info a:hover {
+    color: var(--color-superficie); /* <-- CAMBIO: El enlace se vuelve blanco sólido en hover */
+}
+.top-bar .social-icons a {
+    color: rgba(255, 255, 255, 0.8); /* <-- CAMBIO: Iconos en blanco semitransparente */
+    font-size: 1.1rem;
+    transition: color 0.2s ease;
+}
+.top-bar .social-icons a:hover {
+    color: var(--color-superficie); /* <-- CAMBIO: Iconos en blanco sólido en hover */
+}
+/* --- Barra de Navegación Principal --- */
+.main-navbar {
+    background-color: var(--color-superficie) !important; /* Fondo blanco */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.main-navbar .navbar-collapse {
+    position: relative;
+}
+
+.main-navbar .navbar-collapse > .d-flex:last-child {
+    margin-left: auto;
+    margin-right: 5rem;
+}
+.main-navbar .navbar-nav .nav-link {
+    color: var(--color-texto-principal); /* Texto azul oscuro */
+    font-weight: 500;
+    margin: 0 0.5rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+.main-navbar .navbar-nav .nav-link:hover {
+    color: var(--color-acento-primario); /* Acento vinotinto */
+    border-bottom-color: var(--color-acento-primario);
+}
+.main-navbar .navbar-nav .nav-link.active {
+    color: var(--color-acento-primario); /* Acento vinotinto */
+    border-bottom-color: var(--color-acento-primario);
+    font-weight: 700;
+}
+
+.main-navbar .dropdown-menu {
+    background-color: var(--color-superficie); /* Fondo blanco */
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-borde);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    padding: 0.5rem 0; /* Espaciado vertical interior */
+    margin-top: 0.5rem; /* Pequeño espacio entre el menú y la barra de nav */
+}
+
+/* Cada elemento individual del menú (ej. "Study", "Work") */
+.main-navbar .dropdown-item {
+    color: var(--color-texto-principal); /* Texto azul oscuro corporativo */
+    padding: 0.75rem 1.5rem; /* Hacemos los elementos un poco más altos y anchos */
+    font-weight: 500;
+    
+    /* LA CLAVE: La línea punteada separadora */
+    border-bottom: 1px dotted var(--color-borde);
+    
+    transition: all 0.2s ease-in-out;
+}
+
+/* Quitamos la línea del ÚLTIMO elemento para que se vea más limpio */
+.main-navbar .dropdown-menu li:last-child .dropdown-item {
+    border-bottom: none;
+}
+
+/* Efecto al pasar el ratón (hover) o al seleccionar con el teclado (focus) */
+.main-navbar .dropdown-item:hover,
+.main-navbar .dropdown-item:focus {
+    background-color: var(--color-fondo); /* Fondo gris claro suave */
+    color: var(--color-acento-primario);  /* Texto en vinotinto corporativo */
+    padding-left: 1.75rem; /* Pequeño efecto de desplazamiento a la derecha */
+}
+
+
+/* --- Botón Secundario (Iniciar Sesión) estilo "Outline" --- */
+.btn-secondary-custom {
+    background-color: transparent;
+    border: 2px solid var(--color-acento-primario);
+    color: var(--color-acento-primario);
+    font-weight: bold;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.2s ease-in-out;
+}
+.btn-secondary-custom:hover {
+    background-color: var(--color-acento-primario);
+    color: var(--color-superficie);
+    transform: translateY(-2px);
+}
+
+.top-left-logo {
+    position: absolute; /* Lo saca del flujo normal para posicionarlo libremente */
+    top: 20px;          /* Distancia desde el borde superior. ¡Puedes ajustarlo! */
+    left: 20px;         /* Distancia desde el borde izquierdo. ¡Puedes ajustarlo! */
+    height: 80px;       /* Altura del logo. ¡Ajusta este valor a tu gusto! */
+    width: auto;        /* Mantiene la proporción correcta de la imagen */
+    z-index: 1100;      /* Un valor alto para asegurar que esté por encima de todo */
+    }
+
+
+
+.site-footer {
+    background-color: var(--color-texto-principal); /* Fondo azul oscuro corporativo */
+    color: rgba(255, 255, 255, 0.7); /* Texto principal del footer en gris claro */
+    padding: 4rem 0 2rem 0;
+    font-size: 0.9rem;
+}
+
+.site-footer .footer-logo {
+    max-width: 250px; /* Ajusta el tamaño del logo a tu gusto */
+}
+
+.site-footer h4 {
+    color: var(--color-superficie); /* Títulos en blanco */
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    /* Línea de acento vinotinto debajo de los títulos */
+    border-bottom: 2px solid var(--color-acento-primario);
+    display: inline-block; /* Hace que la línea solo ocupe el ancho del texto */
+}
+
+.site-footer .footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.site-footer .footer-links a,
+.site-footer .contact-details a {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.site-footer .footer-links a:hover,
+.site-footer .contact-details a:hover {
+    color: var(--color-superficie); /* El enlace se vuelve blanco al pasar el ratón */
+    padding-left: 5px; /* Efecto sutil de desplazamiento */
+}
+
+.site-footer .contact-details i {
+    color: var(--color-acento-primario); /* Iconos de contacto en vinotinto */
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 2rem;
+    margin-top: 2rem;
+}
+
+.footer-bottom .social-icons a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.3rem;
+    margin-left: 1rem;
+    transition: color 0.2s ease-in-out;
+}
+
+.footer-bottom .social-icons a:hover {
+    color: var(--color-superficie); /* Iconos sociales se vuelven blancos al pasar el ratón */
+}
+.footer-logo{
+    height: 180px;
+    left: 200px;
+}
+
+.section-oscura {
+    /* Forzamos el color de fondo con !important para ganar cualquier conflicto */
+    background-color: var(--color-texto-principal) !important; 
+    color: var(--color-superficie) !important;
+    margin-bottom: 35px;
+}
+
+/* Regla reforzada para que todos los textos tengan buen contraste */
+.section-oscura h2,
+.section-oscura h3,
+.section-oscura p,
+.section-oscura .lead {
+    color: var(--color-superficie) !important;
+    opacity: 1 !important;
+}
+
+/* --- Sección de Valores (los estilos de los íconos se mantienen) --- */
+.valor-item .icon-container {
+    font-size: 3.5rem;
+    color: var(--color-acento-primario); /* Iconos en vinotinto */
+}
+
+.valor-item h3 {
+    font-weight: 600;
+}
+/* --- Sección de Equipo --- */
+.team-member-card img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%; /* Fotos circulares */
+    border: 4px solid var(--color-superficie);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.team-member-card h4 {
+    color: var(--color-texto-principal);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+@media (min-width: 992px) {
+    
+    /* Cuando el cursor pasa por encima (hover) del elemento del menú desplegable... */
+    .main-navbar .nav-item.dropdown:hover .dropdown-menu {
+        
+        /* ...hacemos que el menú sea visible. */
+        display: block;
+        
+        /* (Opcional) Pequeño ajuste para eliminar un posible espacio 
+           entre la barra de navegación y el menú. */
+        margin-top: 0; 
+    }
+}
+
+/* =================================================================== */
+/* ESTILOS PARA LAS TARJETAS DE SERVICIOS                              */
+/* =================================================================== */
+
+/* Estilo para el enlace que envuelve la tarjeta */
+.service-card-link {
+    text-decoration: none; /* Quitamos el subrayado azul por defecto */
+    display: block; /* Hacemos que el enlace ocupe todo el espacio de la columna */
+    height: 100%;
+}
+
+/* Estilo principal de la tarjeta */
+.service-card {
+    background-color: var(--color-superficie); /* Fondo blanco */
+    padding: 2rem;
+    border-radius: 0.75rem; /* Esquinas redondeadas */
+    border: 1px solid var(--color-borde); /* Borde sutil */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* Sombra suave para el efecto "flotante" */
+    height: 100%;
+    text-align: center;
+    transition: all 0.3s ease-in-out; /* La clave para una animación de hover suave */
+}
+
+/* Efecto al pasar el ratón por encima */
+.service-card:hover {
+    transform: translateY(-8px); /* La tarjeta se "eleva" un poco */
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1); /* La sombra se hace más pronunciada */
+}
+
+/* Estilo del icono */
+.service-card-icon {
+    font-size: 3.5rem; /* Tamaño grande */
+    color: var(--color-acento-primario); /* Color vinotinto corporativo */
+    margin-bottom: 1rem;
+}
+
+/* Estilo del título de la tarjeta */
+.service-card-body h3 {
+    color: var(--color-texto-principal); /* Color azul oscuro corporativo */
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    transition: color 0.3s ease-in-out;
+}
+
+/* Estilo del párrafo de la tarjeta */
+.service-card-body p {
+    color: var(--color-texto-secundario); /* Gris azulado para el texto secundario */
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Efecto de hover para el título */
+.service-card:hover .service-card-body h3 {
+    color: var(--color-acento-primario); /* El título se vuelve vinotinto al pasar el ratón */
+}
+
+
+/* =================================================================== */
+/* ESTILOS PARA LA CUADRÍCULA DE SERVICIOS (ESTILO PANELES)             */
+/* =================================================================== */
+
+/* Estilo base para las tarjetas-panel */
+.service-detail-card {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde); /* Este borde creará las líneas divisorias */
+    padding: 2rem; /* Aumentamos un poco el padding para más aire */
+    height: 100%;
+    cursor: pointer;
+    
+    /* Quitamos los estilos del diseño anterior */
+    border-radius: 0; /* Esquinas rectas */
+    box-shadow: none; /* Sin sombra */
+    
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* Estilos de texto (se mantienen las transiciones) */
+.service-detail-card h4 {
+    color: var(--color-texto-principal);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease-in-out;
+}
+.service-detail-card p {
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+    transition: color 0.3s ease-in-out;
+}
+
+/* --- ESTADO :hover (LA ANIMACIÓN QUE TE GUSTA) --- */
+
+/* Cuando el ratón pasa por encima de la tarjeta... */
+.service-detail-card:hover {
+    background-color: var(--color-texto-principal); /* ...el fondo se vuelve azul oscuro */
+    border-color: var(--color-texto-principal); /* ...el borde también, para que no resalte */
+}
+
+/* Y al mismo tiempo, el texto de dentro se vuelve blanco */
+.service-detail-card:hover h4,
+.service-detail-card:hover p {
+    color: var(--color-superficie); 
+}
+.page-content-container {
+    padding-bottom: 10rem !important; /* ~96px de espacio. ¡Puedes ajustar este valor! */
+}
+/* =================================================================== */
+/* ESTILOS PARA PÁGINAS DE SERVICIO (STUDY, WORK, ETC.)                */
+/* =================================================================== */
+
+/* --- Sección de Beneficios (Fondo Oscuro) --- */
+.benefit-card {
+    background-color: rgba(255, 255, 255, 0.05); /* Tarjeta sutilmente más clara que el fondo */
+    padding: 2rem;
+    border-radius: 0.5rem;
+    height: 100%;
+}
+.benefit-icon {
+    font-size: 2.5rem;
+    color: var(--color-acento-primario); /* Vinotinto */
+    margin-bottom: 1rem;
+}
+.benefit-card h4 {
+    color: var(--color-superficie); /* Blanco */
+    font-weight: 600;
+}
+.benefit-card p {
+    color: rgba(255, 255, 255, 0.7); /* Gris claro */
+    font-size: 0.9rem;
+}
+
+/* --- Sección de Proceso (Fondo Claro) --- */
+.process-step {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+.process-number {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-acento-primario); /* Vinotinto */
+    color: white;
+    font-size: 1.25rem;
+    font-weight: bold;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+}
+.process-step h5 {
+    font-weight: 600;
+    color: var(--color-texto-principal); /* Azul oscuro */
+}
+.process-step p {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+}
+
+/* =================================================================== */
+/* ESTILOS PARA LA PÁGINA DE CONTACTO                                  */
+/* =================================================================== */
+
+.contact-section-wrapper {
+    padding: 5rem 0;
+}
+
+/* --- Panel Izquierdo de Información --- */
+.contact-info-panel {
+    background-color: var(--color-fondo); /* Fondo gris claro */
+    padding: 3rem;
+    height: 100%;
+    border-radius: 0.75rem 0 0 0.75rem; /* Esquinas redondeadas solo a la izquierda */
+}
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.contact-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background-color: #e9ecef; /* Círculo gris un poco más oscuro */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--color-texto-principal);
+}
+.contact-text span {
+    display: block;
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+}
+.contact-text strong {
+    color: var(--color-texto-principal);
+    font-weight: 600;
+}
+.contact-socials a {
+    color: var(--color-texto-secundario);
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    transition: color 0.2s ease;
+}
+.contact-socials a:hover {
+    color: var(--color-acento-primario);
+}
+
+
+/* --- Panel Derecho del Formulario --- */
+.contact-form-panel {
+    background-color: var(--color-superficie); /* Fondo blanco */
+    padding: 3rem;
+    height: 100%;
+    border: 1px solid var(--color-borde);
+    border-radius: 0 0.75rem 0.75rem 0; /* Esquinas redondeadas solo a la derecha */
+}
+/* Ajustes para que los campos del formulario se vean bien */
+.contact-form-panel .form-control,
+.contact-form-panel .form-select {
+    border: 1px solid #ced4da;
+    padding: 0.75rem 1rem;
+}
+.contact-form-panel .form-control::placeholder {
+    color: #6c757d;
+}
+
+/* Ajuste responsivo para móviles */
+@media (max-width: 991px) {
+    .contact-info-panel {
+        border-radius: 0.75rem 0.75rem 0 0;
+    }
+    .contact-form-panel {
+        border-radius: 0 0 0.75rem 0.75rem;
+    }
+}
+
+/* =================================================================== */
+/* ESTILOS PARA EL MAPA DE ANCHO COMPLETO                              */
+/* =================================================================== */
+
+.map-section-fullwidth {
+    width: 100%;
+    height: 450px; /* <-- Altura del mapa. ¡Puedes ajustar este valor! */
+}
+
+/* Estilos para el iframe del mapa para asegurar que llene el contenedor */
+.map-section-fullwidth iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;      /* Quitamos cualquier borde por defecto */
+    display: block; /* Evita un pequeño espacio extra en la parte inferior */
+}
+
+.quiz-container {
+    max-width: 700px; /* Ancho máximo del contenedor del quiz */
+    margin: 2rem auto;
+}
+
+.quiz-card {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 0.75rem;
+    padding: 2.5rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.quiz-progress-info {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    font-weight: 500;
+}
+
+/* --- Estilos para las Opciones de Respuesta (Radio Buttons Personalizados) --- */
+.quiz-options-list {
+    list-style: none;
+    padding: 0;
+}
+
+.quiz-option {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.quiz-option label {
+    display: block;
+    background-color: var(--color-fondo);
+    border: 2px solid var(--color-borde);
+    border-radius: 0.5rem;
+    padding: 1rem 3rem 1rem 1.5rem; /* Aumentamos el padding derecho para el check */
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    position: relative; /* <-- IMPORTANTE: para posicionar el check dentro */
+}
+
+/* Escondemos el radio button original */
+.quiz-option input[type="radio"] {
+    display: none;
+}
+
+/* Efecto hover */
+.quiz-option label:hover {
+    border-color: var(--color-acento-primario);
+}
+
+
+/* --- LA MAGIA: Estilo cuando una opción es seleccionada --- */
+
+.quiz-option input[type="radio"]:checked + label {
+border-color: var(--color-acento-primario) !important;
+background-color: rgba(102, 23, 38, 0.05) !important;
+box-shadow: 0 0 0 2px rgba(102, 23, 38, 0.1) !important;
+}
+
+.quiz-option input[type="radio"]:checked + label::after {
+font-family: 'bootstrap-icons' !important;
+content: '\F26A' !important;
+position: absolute !important;
+right: 1.5rem !important;
+top: 50% !important;
+transform: translateY(-50%) !important;
+color: var(--color-acento-primario) !important;
+font-size: 1.5rem !important;
 }

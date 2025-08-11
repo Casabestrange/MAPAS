@@ -1,13 +1,95 @@
-{% extends "base.html"%}
+{% extends "base.html" %}
 
 {% block content %}
-<form>
-    <h2>
-        Rellena tu informacion de contacto
-    </h2>
-    <label for="Nombre">Escribe tu nombre aqui</label><br>
-    <textarea id = "Nombre" name="Nombre" rows="4" cols="50">
-    </textarea><br><br>
-    <input type="submit" value="enviar">
-</form>
+
+<div class="map-section-fullwidth">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2610.220194165688!2d-123.1360188236709!3d49.1864115713709!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5486751c1422731d%3A0x11632722137a28b0!2s4940%20No.%203%20Rd%20%23216%2C%20Richmond%2C%20BC%20V6X%203A5%2C%20Canada!5e0!3m2!1sen!2sus!4v1723237012345!5m2!1sen!2sus"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+
+
+<div class="contact-section-wrapper">
+    <div class="container">
+        </div>
+</div>
+
+<div class="contact-section-wrapper">
+    <div class="container">
+        <div class="row g-0">
+
+            <div class="col-lg-5">
+                <div class="contact-info-panel">
+                    <h3 class="fw-bold mb-4">Contact Information</h3>
+                    <p class="text-secondary mb-5">Fill up the form and our team will get back to you within 24 hours.</p>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <div class="contact-text">
+                            <span>Let's Talk</span>
+                            <strong>1-604-242-1860</strong>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div class="contact-text">
+                            <span>Drop a Line</span>
+                            <strong>support@in-immi.com</strong>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <div class="contact-text">
+                            <span>Our Location</span>
+                            <strong>Unit 216-4940 No.3 Rd Richmond</strong>
+                        </div>
+                    </div>
+
+                    <div class="contact-socials mt-5">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="contact-form-panel">
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                {{ form.name(class="form-control form-control-lg") }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                {{ form.email(class="form-control form-control-lg") }}
+                            </div>
+                            <div class="col-12 mb-3">
+                                {{ form.subject(class="form-select form-control-lg") }}
+                            </div>
+                            <div class="col-12 mb-3">
+                                {{ form.message(class="form-control form-control-lg", rows="6") }}
+                            </div>
+                            <div class="col-12">
+                                {{ form.submit(class="btn btn-custom btn-lg w-100") }}
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
 {% endblock %}

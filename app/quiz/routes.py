@@ -17,6 +17,14 @@ def show_question(question_id):
     pregunta = Question.query.get_or_404(question_id)
     form = QuestionForm()
     form.choice.choices = [(c.id, c.text) for c in pregunta.choices]
+
+    # --- INICIO DE LAS MEJORAS ---
+    total_questions = Question.query.count()
+    progress_percent = int((question_id / total_questions) * 100)
+
+    prev_question = Question.query.filter(Question.id < question_id).order_by(Question.id.desc()).first()
+    prev_question_url = url_for('quiz.show_question', question_id=prev_question.id) if prev_question else None
+    # --- FIN DE LAS MEJORAS ---
     
     if form.validate_on_submit():
         if "answers" not in session:
@@ -26,11 +34,16 @@ def show_question(question_id):
         
         next_question = Question.query.filter(Question.id > question_id).order_by(Question.id.asc()).first()
         if next_question:
-            return redirect(url_for("quiz.show_question", question_id = next_question.id))
+            return redirect(url_for("quiz.show_question", question_id=next_question.id))
         else:
             return redirect(url_for("quiz.results"))
-        
-    return render_template("question.html", pregunta=pregunta, form=form)
+            
+    return render_template("question.html", 
+                           pregunta=pregunta, 
+                           form=form,
+                           total_questions=total_questions,
+                           progress_percent=progress_percent,
+                           prev_question_url=prev_question_url)
 
 @quiz_bp.route("/quiz/results")
 @login_required

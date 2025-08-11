@@ -1,0 +1,144 @@
+{%extends "base.html"%}
+{% block content%}
+
+<div class="container my-5 py-5 page-content-container">
+    <div class="row">
+        <div class="col-lg-10 mx-auto text-center">
+            <h1 class="display-4 fw-bold">Our Services</h1>
+            <hr class="accent-line">
+            <p class="lead text-secondary mb-5">
+                We are dedicated to providing expert advice and comprehensive support for all your Canadian immigration needs. Explore our services to find the right path for you.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        
+        <div class="col-md-6">
+            <a href="{{url_for("main.study")}}" class="service-card-link">
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="bi bi-mortarboard"></i>
+                    </div>
+                    <div class="service-card-body">
+                        <h3>Study in Canada</h3>
+                        <p>Whether you are looking for a student visa or study permit, we can help you with the appropriate document to study at a college or university in Canada.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{{url_for("main.work")}}" class="service-card-link">
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="bi bi-briefcase"></i>
+                    </div>
+                    <div class="service-card-body">
+                        <h3>Work in Canada</h3>
+                        <p>Not only can acquiring a work permit for Canada provide you with exceptional experience in an international firm, it can be a helpful closer step to permanent residency.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{{url_for("main.travel")}}" class="service-card-link">
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="bi bi-airplane"></i>
+                    </div>
+                    <div class="service-card-body">
+                        <h3>Travel & Visit</h3>
+                        <p>Explore the beauty of Canada with a visitor visa. We assist with all the necessary documentation for a smooth and hassle-free travel experience.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="{{url_for("main.inmigrate")}}" class="service-card-link">
+                <div class="service-card">
+                    <div class="service-card-icon">
+                        <i class="bi bi-passport"></i>
+                    </div>
+                    <div class="service-card-body">
+                        <h3>Immigrate</h3>
+                        <p>Achieve your dream of living in Canada permanently. We guide you through the various immigration pathways to find the best fit for your profile.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+<div class="container">
+<div class="row g-0">
+    <div class="col-12 text-center">
+        <h2 class="display-5 fw-bold">All Visa Categories</h2>
+        <hr class="accent-line">
+        <p class="lead text-secondary mb-5">
+            We cover a wide range of immigration pathways to suit your specific needs.
+        </p>
+    </div>
+</div>
+
+<div class="row g-0 mb-5">
+
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Education Visa</h4>
+            <p>Learn about applying for a student visa or study permit to attend college or university in Canada.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Business Immigration</h4>
+            <p>Open up your business in Canada. We can help you.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Skilled Immigration</h4>
+            <p>Skilled workers have the option of applying for the Working Holiday Visa. Learn about it here.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Spouse/Family Visas</h4>
+            <p>You can bring your spouse, partner, or your dependent children to Canada, and have the option to sponsor them.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Tourist & Visitor Visas</h4>
+            <p>Canada welcomes over 35 million tourists per year. All visitors require permission to enter the country.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Resident Return Visas</h4>
+            <p>For current or former permanent residents or citizens who want to travel abroad and return.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Working Holiday Visas</h4>
+            <p>Experience Canadian culture and gain work experience with this special visa program for young people.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Sponsored Business Visas</h4>
+            <p>For individuals sponsored by a Canadian employer to work in a specific role or industry.</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="service-detail-card">
+            <h4>Language Courses</h4>
+            <p>Enroll in designated language courses in Canada to improve your skills and enhance your profile.</p>
+        </div>
+    </div>
+</div>
+</div>
+{%endblock%}

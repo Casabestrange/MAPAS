@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content%}
+<h2> <section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">Study in Canada</h1>
+                <hr class="accent-line me-auto ms-0" style="width: 100px;">
+                <h5>
+                    Canada is renowned for its world-class education system, diverse culture, and welcoming environment for international students. We are here to guide you through every step of obtaining your study permit.
+                </h5>
+                <p class="lead text-secondary">
+                    From choosing the right institution to preparing your application and proving financial support, our expert team ensures you present the strongest case possible to achieve your academic goals in Canada.
+                </p>
+                <a href="{{ url_for('quiz.start_quiz') }}" class="btn btn-custom mt-3">Start Your Assessment</a>
+            </div>
+            <div class="col-lg-6 image-on-right d-none d-lg-block">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow" alt="Students studying together happily">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-oscura py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-12">
+                <h2 class="display-5 fw-bold">Why Study in Canada?</h2>
+                <p class="lead mb-5">Unlock a world of opportunities.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="bi bi-award"></i></div>
+                    <h4>World-Class Education</h4>
+                    <p>Access globally recognized programs and institutions known for their high academic standards.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="bi bi-briefcase"></i></div>
+                    <h4>Work Opportunities</h4>
+                    <p>International students are often eligible to work part-time during their studies and apply for a post-graduation work permit.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="bi bi-signpost-split"></i></div>
+                    <h4>Pathway to Residency</h4>
+                    <p>Canadian study experience is a significant advantage when applying for permanent residency in the future.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="display-5 fw-bold">How We Help</h2>
+                <hr class="accent-line">
+                <p class="lead text-secondary mb-5">
+                    Our process is designed to be clear, efficient, and stress-free for you.
+                </p>
+            </div>
+        </div>
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow" alt="Consultant helping a client">
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <div>
+                        <h5>Initial Assessment</h5>
+                        <p>We evaluate your profile to determine your eligibility and the best strategy for your application.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <div>
+                        <h5>Document Preparation</h5>
+                        <p>We provide a detailed checklist and guide you in gathering all necessary documents.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <div>
+                        <h5>Application Submission</h5>
+                        <p>We complete and submit a high-quality, error-free application on your behalf.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <div>
+                        <h5>Follow-Up & Decision</h5>
+                        <p>We manage all communication with the immigration authorities until a final decision is made.</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('main.contact') }}" class="btn btn-secondary-custom mt-4">Contact Us for a Consultation</a>
+            </div>
+        </div>
+    </div>
+</section> </h2>
+{% endblock %}

@@ -1,17 +1,45 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h2>{{ pregunta.text }}</h2>
+<div class="container my-5">
+    <div class="quiz-container">
 
-    <form method="POST" action="">
-        {{ form.hidden_tag() }}
-        
-        <div style="margin-bottom: 20px;">
-            {% for subfield in form.choice %}
-                <p>{{ subfield }} {{ subfield.label.text }}</p>
-            {% endfor %}
+        <div class="d-flex justify-content-between mb-2 quiz-progress-info">
+            <span>Pregunta {{ pregunta.id }} de {{ total_questions }}</span>
+            <span>{{ progress_percent }}% Completo</span>
+        </div>
+        <div class="progress mb-4" style="height: 10px;">
+            <div class="progress-bar" role="progressbar" style="width: {{ progress_percent }}%; background-color: var(--color-acento-primario);" aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100"></div>
         </div>
 
-        {{ form.submit(class_='btn') }}
-    </form>
+        <div class="quiz-card">
+            <form method="POST" action="">
+                {{ form.hidden_tag() }}
+                
+                <h3 class="fw-bold mb-4">{{ pregunta.text }}</h3>
+<ul class="quiz-options-list">
+    {% for subfield in form.choice %}
+    <li class="quiz-option">
+        {{ subfield(class_='d-none') }}
+        
+        <label for="{{ subfield.id }}">
+            {{ subfield.label.text }}
+        </label>
+    </li>
+    {% endfor %}
+</ul>
+
+                <div class="d-flex justify-content-between mt-4">
+                    {% if prev_question_url %}
+                        <a href="{{ prev_question_url }}" class="btn btn-outline-secondary">Anterior</a>
+                    {% else %}
+                        <span></span> {% endif %}
+                    
+                    {{ form.submit(class_='btn btn-custom') }}
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
 {% endblock %}
