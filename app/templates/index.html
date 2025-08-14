@@ -2,22 +2,18 @@
 {% set page_class = 'homepage' %}
 {% block content %}
 
-<div class="hero-section section-full-height">
+<div class="hero-section">
     <div class="hero-overlay"></div>
-
     <div class="hero-content text-center">
-          <div class="hero-title-top">The Best in The</div>
-
-    <h1 class="hero-title-main">Immigration</h1>
-    <h1 class="hero-title-main">Industry</h1>
-
-    <p class="hero-subtitle">Quality Over Quantity</p>
-    <a href="{{url_for("main.about")}}" class="btn btn-custom btn-lg mt-3">Learn More</a>
+        <div class="hero-title-top">The Best in The</div>
+        <h1 class="hero-title-main">Immigration</h1>
+        <h1 class="hero-title-main">Industry</h1>
+        <p class="hero-subtitle">Quality Over Quantity</p>
+        <a href="{{url_for("main.about")}}" class="btn btn-custom btn-lg mt-3">Learn More</a>
     </div>
 </div>
 
-
-<div class="section-full-height section-bg-dark slide-in-right">
+<div class="section-full-height section-bg-dark">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6">
@@ -38,29 +34,29 @@
     </div>
 </div>
 
-<div class="services-section text-white section-full-height slide-in-left">
+<div class="services-section text-white section-full-height">
     <div class="container text-center">
         <h2 class="display-5 fw-bold mb-5">Our Services</h2>
         <div class="row">
-            <div class="col-md-3 mb-4">
+            <div class="col-6 col-md-3 mb-4">
                 <a href="{{url_for("main.study")}}" class="service-link">
                     <i class="bi bi-mortarboard-fill service-icon"></i>
                     <h4 class="mt-3">Study</h4>
                 </a>
             </div>
-            <div class="col-md-3 mb-4">
+            <div class="col-6 col-md-3 mb-4">
                 <a href="{{url_for("main.work")}}" class="service-link">
                     <i class="bi bi-briefcase-fill service-icon"></i>
                     <h4 class="mt-3">Work</h4>
                 </a>
             </div>
-            <div class="col-md-3 mb-4">
+            <div class="col-6 col-md-3 mb-4">
                 <a href="{{url_for("main.travel")}}" class="service-link">
                     <i class="bi bi-airplane-fill service-icon"></i>
                     <h4 class="mt-3">Travel</h4>
                 </a>
             </div>
-            <div class="col-md-3 mb-4">
+            <div class="col-6 col-md-3 mb-4">
                 <a href="{{url_for("main.inmigrate")}}" class="service-link">
                     <i class="bi bi-passport-fill service-icon"></i>
                     <h4 class="mt-3">Immigration</h4>
@@ -69,8 +65,9 @@
         </div>
     </div>
 </div>
+
 <div class="container my-5 py-5 ">
-    <div class="row justify-content-center text-center slide-in-right">
+    <div class="row justify-content-center text-center">
         <div class="col-lg-8">
             <h2 class="display-5 fw-bold">Why Inventive Immigration?</h2>
             <hr class="accent-line">
@@ -80,63 +77,61 @@
         </div>
     </div>
 </div>
+
 <div class="container my-5 py-5">
     <h2 class="text-center display-5 fw-bold mb-5">Our Success Stories</h2>
-    
     <div class="swiper testimonial-slider">
         <div class="swiper-wrapper">
-
             <div class="swiper-slide">
                 <div class="card">
                     <img src="https://i.pravatar.cc/150?img=1" class="testimonial-img" alt="Foto de cliente">
                     <div class="card-body text-center">
                         <h5 class="card-title">Song J.</h5>
-                        <p class="card-text text-muted">"Their consultants know exactly what is needed for the different processes. I've changed my status twice in Canada and both were completed with ease."</p>
+                        <p class="card-text text-muted">"Their consultants know exactly what is needed for the different processes. I've changed my status twice in Canada."</p>
                     </div>
                 </div>
             </div>
-
             <div class="swiper-slide">
-                <div class="card">
-                    <img src="https://i.pravatar.cc/150?img=3" class="testimonial-img" alt="Foto de cliente">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">Sherry L.</h5>
-                        <p class="card-text text-muted">"Mr. Shervin helped me when my mother's PR application got refused. I have always received quality service and he knew just what to do."</p>
-                    </div>
-                </div>
+            <div class="card">
+              <img src="https://i.pravatar.cc/150?img=3" class="testimonial-img" alt="Foto de cliente Maria G.">
+              <div class="card-body text-center">
+                <h5 class="card-title">Maria G.</h5>
+                <p class="card-text text-muted">"The team was incredibly helpful and patient. They made a complex process feel simple and straightforward. Highly recommended!"</p>
+              </div>
             </div>
+          </div>
 
-            <div class="swiper-slide">
-                <div class="card">
-                    <img src="https://i.pravatar.cc/150?img=4" class="testimonial-img" alt="Foto de cliente">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">David Chen</h5>
-                        <p class="card-text text-muted">"The process was transparent and much faster than I expected. The team was professional and always available to answer my questions."</p>
-                    </div>
-                </div>
+          <div class="swiper-slide">
+            <div class="card">
+              <img src="https://i.pravatar.cc/150?img=8" class="testimonial-img" alt="Foto de cliente Ahmed K.">
+              <div class="card-body text-center">
+                <h5 class="card-title">Ahmed K.</h5>
+                <p class="card-text text-muted">"Thanks to MAPAS, I was able to achieve my dream of living and working in Canada. Their professionalism is unmatched."</p>
+              </div>
             </div>
+          </div>
 
-            <div class="swiper-slide">
-                <div class="card">
-                    <img src="https://i.pravatar.cc/150?img=5" class="testimonial-img" alt="Foto de cliente">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">Maria Garcia</h5>
-                        <p class="card-text text-muted">"I couldn't have navigated this without their help. Truly a five-star service from beginning to end. Highly recommended!"</p>
-                    </div>
-                </div>
+          <div class="swiper-slide">
+            <div class="card">
+              <img src="https://i.pravatar.cc/150?img=12" class="testimonial-img" alt="Foto de cliente David C.">
+              <div class="card-body text-center">
+                <h5 class="card-title">David C.</h5>
+                <p class="card-text text-muted">"Excellent communication and a very organized approach. I always knew the status of my application."</p>
+              </div>
             </div>
-
-            <div class="swiper-slide">
-                <div class="card">
-                    <img src="https://i.pravatar.cc/150?img=6" class="testimonial-img" alt="Foto de cliente">
-                    <div class="card-body text-center">
-                        <h5 class="card-title">John Smith</h5>
-                        <p class="card-text text-muted">"A fantastic experience. They took care of all the paperwork and made a complex situation feel simple. Thank you!"</p>
-                    </div>
-                </div>
+          </div>
+          
+          <div class="swiper-slide">
+            <div class="card">
+              <img src="https://i.pravatar.cc/150?img=25" class="testimonial-img" alt="Foto de cliente Priya S.">
+              <div class="card-body text-center">
+                <h5 class="card-title">Priya S.</h5>
+                <p class="card-text text-muted">"A five-star service. They helped me with my study permit and later with my permanent residency. A truly reliable team."</p>
+              </div>
             </div>
-
-        </div> <div class="swiper-pagination"></div>
+          </div>
+            </div>
+        <div class="swiper-pagination"></div>
     </div>
 </div>
 {% endblock %}

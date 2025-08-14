@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content%}
-<h2> <section class="py-5">
+<h2> <div class="page-container"> <section class="py-5">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-6">
@@ -20,39 +20,36 @@
         </div>
     </div>
 </section>
-
 <section class="section-oscura py-5">
     <div class="container">
-        <div class="row text-center">
-            <div class="col-12">
+        <div class="text-center">
                 <h2 class="display-5 fw-bold">Why Study in Canada?</h2>
-                <p class="lead mb-5">Unlock a world of opportunities.</p>
+                <p class="lead mb-5">Unlock a world of opportunities.</p> 
             </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="bi bi-award"></i></div>
+                        <h4>World-Class Education</h4>
+                        <p>Access globally recognized programs and institutions known for their high academic standards.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="bi bi-briefcase"></i></div>
+                        <h4>Work Opportunities</h4>
+                        <p>International students are often eligible to work part-time during their studies and apply for a post-graduation work permit.</p> 
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="bi bi-signpost-split"></i>
+                        <h4>Pathway to Residency</h4>
+                        <p>A visitor visa is the perfect way to reconnect with loved ones living in Canada for holidays, weddings, or special occasions.</p>
+                    </div>
+                </div>
         </div>
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="benefit-card">
-                    <div class="benefit-icon"><i class="bi bi-award"></i></div>
-                    <h4>World-Class Education</h4>
-                    <p>Access globally recognized programs and institutions known for their high academic standards.</p>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="benefit-card">
-                    <div class="benefit-icon"><i class="bi bi-briefcase"></i></div>
-                    <h4>Work Opportunities</h4>
-                    <p>International students are often eligible to work part-time during their studies and apply for a post-graduation work permit.</p>
-                </div>
-            </div>
-            <div class="col-md-4 mb-4">
-                <div class="benefit-card">
-                    <div class="benefit-icon"><i class="bi bi-signpost-split"></i></div>
-                    <h4>Pathway to Residency</h4>
-                    <p>Canadian study experience is a significant advantage when applying for permanent residency in the future.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    </div> 
 </section>
 
 <section class="py-5">
@@ -67,7 +64,7 @@
             </div>
         </div>
         <div class="row align-items-center">
-            <div class="col-lg-6">
+            <div class="col-lg-6 mb-5 mb-md-0">
                 <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow" alt="Consultant helping a client">
             </div>
             <div class="col-lg-6 ps-lg-5">
@@ -103,5 +100,5 @@
             </div>
         </div>
     </div>
-</section> </h2>
+</section> </div> </h2>
 {% endblock %}

@@ -1,31 +1,5 @@
 document.addEventListener("DOMContentLoaded", function() {
 
-    // --- CÓDIGO PARA LA ANIMACIÓN DE SCROLL ---
-    const animatedSections = document.querySelectorAll('.slide-in-left, .slide-in-right');
-
-    // Solo ejecuta el código de animación si hay secciones que animar
-    if (animatedSections.length > 0) {
-        const options = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-
-        const observer = new IntersectionObserver(function(entries, observer) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                } else {
-                    entry.target.classList.remove('is-visible');
-                }
-            });
-        }, options);
-
-        animatedSections.forEach(section => {
-            observer.observe(section);
-        });
-    }
-
 
 /// --- CÓDIGO JAVASCRIPT FINAL CON AUTOPLAY ---
 const swiper = new Swiper('.testimonial-slider', {
