@@ -1,11 +1,12 @@
-from app import db
+# app/auth/models.py
+from app import db, login_manager # <-- IMPORTA login_manager AQUÍ
 from flask_login import UserMixin
 from werkzeug.security import generate_password_hash, check_password_hash
 
 class User(UserMixin, db.Model):
-    id = db.Column(db.Integer, primary_key = True)
-    username = db.Column(db.String(64), index = True, unique = True)
-    email = db.Column(db.String(120), index = True, unique = True)
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(64), index=True, unique=True)
+    email = db.Column(db.String(120), index=True, unique=True)
     password_hash = db.Column(db.String(256))
 
     def set_password(self, password):
@@ -15,4 +16,9 @@ class User(UserMixin, db.Model):
         return check_password_hash(self.password_hash, password)
 
     def __repr__(self):
-        return f"<User{self.username}>"
+        return f'<User {self.username}>'
+
+# AÑADE ESTA FUNCIÓN AL FINAL DEL ARCHIVO DE MODELOS
+@login_manager.user_loader
+def load_user(user_id):
+    return User.query.get(int(user_id))

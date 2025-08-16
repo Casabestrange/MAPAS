@@ -1,17 +1,18 @@
-from flask import Blueprint, render_template, redirect, url_for, flash, session
+from flask import render_template, redirect, url_for, flash, session
 from flask_login import login_required 
 from .models import Question
 from .forms import QuestionForm
 from .models import Question, Choice
+from . import bp
 
-quiz_bp = Blueprint("quiz",__name__, template_folder="templates")
 
-@quiz_bp.route("/quiz")
+
+@bp.route("/quiz")
 @login_required
 def start_quiz():
     return render_template("quiz_start.html")
 
-@quiz_bp.route("/quiz/question/<int:question_id>", methods=["POST", "GET"])
+@bp.route("/quiz/question/<int:question_id>", methods=["POST", "GET"])
 @login_required
 def show_question(question_id):
     pregunta = Question.query.get_or_404(question_id)
@@ -45,7 +46,7 @@ def show_question(question_id):
                            progress_percent=progress_percent,
                            prev_question_url=prev_question_url)
 
-@quiz_bp.route("/quiz/results")
+@bp.route("/quiz/results")
 @login_required
 def results():
     respuestas = session.get("answers", {})

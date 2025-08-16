@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container text-center my-5 py-5">
+    <h1 class="display-1 fw-bold">500</h1>
+    <h2 class="display-5 fw-bold">Oops! Algo salió mal</h2>
+    <p class="lead text-secondary my-4">
+        Estamos experimentando un problema técnico. Nuestro equipo ya ha sido notificado.
+        <br>
+        Por favor, intenta de nuevo en unos momentos.
+    </p>
+    <a href="{{ url_for('main.hola') }}" class="btn btn-custom btn-lg">Volver al Inicio</a>
+</div>
+{% endblock %}

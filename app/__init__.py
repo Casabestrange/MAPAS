@@ -1,43 +1,61 @@
+# app/__init__.py
+
 from flask import Flask
-from flask_sqlalchemy import SQLAlchemy 
-from flask_login import LoginManager
-from flask_mail import Mail 
 from config import Config
+from flask_sqlalchemy import SQLAlchemy
+from flask_login import LoginManager
+from flask_mail import Mail
 from flask_migrate import Migrate
+import logging
+from logging.handlers import RotatingFileHandler
+import os
 
 
+# 1. Crea las instancias de las extensiones
 db = SQLAlchemy()
 login_manager = LoginManager()
 login_manager.login_view = 'auth.login'
-mail = Mail() 
+mail = Mail()
 migrate = Migrate()
 
-from .auth.models import User
-
-@login_manager.user_loader
-def load_user(user_id):
-    return User.query.get(int(user_id))
-
-def create_app():
+def create_app(config_class=Config):
     app = Flask(__name__)
-    app.config.from_object("config.Config")
+    app.config.from_object(config_class)
+    print("\n\n--- URI DE LA BASE DE DATOS USADA:", app.config.get('SQLALCHEMY_DATABASE_URI'), "---\n\n")
 
+    # 2. Inicializa las extensiones con la app
     db.init_app(app)
-    login_manager.init_app(app) 
+    login_manager.init_app(app)
     mail.init_app(app)
-    migrate.init_app(app, db) 
-    
-    
-    with app.app_context():
-        from .main import routes as main_routes
-        from .main import models
-        from .auth import models as auth_models
-        from .auth import routes as auth_routes
-        from .quiz import routes as quiz_routes
-        from .quiz import models as quiz_models
-        app.register_blueprint(main_routes.main_bp)
-        app.register_blueprint(auth_routes.auth_bp)
-        app.register_blueprint(quiz_routes.quiz_bp)
+    migrate.init_app(app, db)
 
+    # 3. Importa y registra los Blueprints
+    from .main import bp as main_bp
+    app.register_blueprint(main_bp)
+
+    from .auth import bp as auth_bp
+    app.register_blueprint(auth_bp)
+
+    from .quiz import bp as quiz_bp
+    app.register_blueprint(quiz_bp)
+
+    from .errors import bp as errors_bp
+    app.register_blueprint(errors_bp)
+
+    # 4. Configura el logging si no estás en modo debug
+    if not app.debug and not app.testing:
+        if not os.path.exists('logs'):
+            os.mkdir('logs')
+        file_handler = RotatingFileHandler('logs/mapas.log', maxBytes=10240, backupCount=10)
+        file_handler.setFormatter(logging.Formatter(
+            '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]'))
+        file_handler.setLevel(logging.INFO)
+        app.logger.addHandler(file_handler)
+        app.logger.setLevel(logging.INFO)
+        app.logger.info('MAPAS startup')
 
     return app
+
+from app.auth import models
+from app.main import models
+from app.quiz import models
