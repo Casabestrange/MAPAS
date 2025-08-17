@@ -6,8 +6,8 @@
     <div class="quiz-container">
 
         <div class="d-flex justify-content-between mb-2 quiz-progress-info">
-            <span>Pregunta {{ pregunta.id }} de {{ total_questions }}</span>
-            <span>{{ progress_percent }}% Completo</span>
+            <span>Question {{ pregunta.id }} the {{ total_questions }}</span>
+            <span>{{ progress_percent }}% complete</span>
         </div>
         <div class="progress mb-4" style="height: 10px;">
             <div class="progress-bar" role="progressbar" style="width: {{ progress_percent }}%; background-color: var(--color-acento-primario);" aria-valuenow="{{ progress_percent }}" aria-valuemin="0" aria-valuemax="100"></div>
@@ -32,7 +32,7 @@
 
                 <div class="d-flex justify-content-between mt-4">
                     {% if prev_question_url %}
-                        <a href="{{ prev_question_url }}" class="btn btn-outline-secondary">Anterior</a>
+                        <a href="{{ prev_question_url }}" class="btn btn-outline-secondary">Former</a>
                     {% else %}
                         <span></span> {% endif %}
                     

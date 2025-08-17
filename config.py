@@ -17,4 +17,7 @@ class Config:
     DB_USERNAME = os.environ.get('DB_USERNAME')
     DB_PASSWORD = os.environ.get('DB_PASSWORD')
     DB_NAME = os.environ.get('DB_NAME')
-    SQLALCHEMY_DATABASE_URI = f'postgresql://{DB_USERNAME}:{DB_PASSWORD}@localhost:5432/{DB_NAME}'
+     # Esta línea buscará una variable de entorno 'DATABASE_URL' (que Render provee).
+    # Si no la encuentra, usará tu base de datos local como respaldo.
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
+        f'postgresql://{os.environ.get("DB_USERNAME")}:{os.environ.get("DB_PASSWORD")}@localhost:5432/{os.environ.get("DB_NAME")}'

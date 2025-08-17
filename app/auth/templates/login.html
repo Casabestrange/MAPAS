@@ -4,7 +4,7 @@
 {% block content %}
 <div class="fullscreen-container">
     <div class="login-form-container">
-        <h1 class="text-center mb-4">Iniciar Sesión</h1>
+        <h1 class="text-center mb-4">Login</h1>
         <form method="POST" action="">
             {{ form.hidden_tag() }}
             <div class="mb-3">
@@ -23,7 +23,7 @@
                 {{ form.submit(class="btn btn-custom btn-lg") }}
             </div>
             <div class="mt-4 text-center">
-                <p>¿No tienes cuenta? <a href="{{ url_for('auth.register') }}">Regístrate</a></p>
+                <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Sing Up</a></p>
             </div>
         </form>
     </div>

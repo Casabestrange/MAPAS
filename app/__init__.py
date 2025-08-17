@@ -21,7 +21,6 @@ migrate = Migrate()
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
-    print("\n\n--- URI DE LA BASE DE DATOS USADA:", app.config.get('SQLALCHEMY_DATABASE_URI'), "---\n\n")
 
     # 2. Inicializa las extensiones con la app
     db.init_app(app)

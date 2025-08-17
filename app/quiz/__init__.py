@@ -1,5 +1,9 @@
+# app/quiz/__init__.py
 from flask import Blueprint
 
-bp = Blueprint("quiz", __name__)
+# Le indicamos a Flask que las plantillas para este blueprint
+# están en una carpeta llamada 'templates'.
+bp = Blueprint('quiz', __name__, template_folder='templates')
 
-from .import routes, models
+# Importamos las rutas y modelos
+from . import routes, models

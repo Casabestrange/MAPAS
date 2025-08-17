@@ -58,9 +58,9 @@ def results():
     print(f"Puntos a sumar: {[choice.points for choice in opciones_elegidas]}")
     puntaje_total= sum(choice.points for choice in opciones_elegidas)
     if puntaje_total > 25:
-        resultado_final = "!Felicidades! obtuviste un puntaje alto. Podrias ser seleccionado"
+        resultado_final = "Congratulations! You got a high score. You could be selected."
     else:
-        resultado_final = "Gracias por completar el cuestionario."
+        resultado_final = "Thank you for completing the questionnaire."
         
     session.pop("answers", None)
         
