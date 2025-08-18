@@ -6,6 +6,7 @@ from flask_login import login_required
 from flask_mail import Message 
 from app import mail
 from . import bp
+from seed import seed_data 
 
 
 @bp.route('/')
@@ -94,6 +95,15 @@ def edit_post(post_id):
     form.content.data = post.content
     
     return render_template("edit_post.html", form=form)
+
+@bp.route('/_internal/seed-database/un-token-muy-secreto-12345')
+def seed_database():
+    try:
+        seed_data()
+        flash('¡Base de datos poblada con éxito!', 'success')
+    except Exception as e:
+        flash(f'Error al poblar la base de datos: {e}', 'danger')
+    return redirect(url_for('main.hola'))
 
 
 
