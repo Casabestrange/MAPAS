@@ -96,15 +96,6 @@ def edit_post(post_id):
     
     return render_template("edit_post.html", form=form)
 
-@bp.route('/_internal/seed-database/un-token-muy-secreto-12345')
-def seed_database():
-    try:
-        seed_data()
-        flash('¡Base de datos poblada con éxito!', 'success')
-    except Exception as e:
-        flash(f'Error al poblar la base de datos: {e}', 'danger')
-    return redirect(url_for('main.hola'))
-
 
 
     
