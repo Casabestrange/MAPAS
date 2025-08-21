@@ -25,6 +25,10 @@
             <div class="mt-4 text-center">
                 <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Sing Up</a></p>
             </div>
+            <hr>
+                <a href="{{ url_for('auth.google_login') }}" class="btn btn-custom btn-lg">
+                Iniciar sesión con Google
+                </a>
         </form>
     </div>
 </div>

@@ -1,10 +1,10 @@
-from flask import render_template, redirect, url_for, flash
+from flask import render_template, redirect, url_for, flash, current_app
 from app import db, login_manager
 from .forms import RegistrationForm, LoginForm
 from .models import User
 from . import bp
 from flask_login import current_user, login_user, logout_user
-
+from app import oauth
 
 
 @bp.route("/register", methods =["GET", "POST"])
@@ -46,3 +46,32 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for("main.hola"))
+
+@bp.route("/login/google")
+def google_login():
+    if current_app.config["DEBUG"]:
+        redirect_uri = url_for("auth.google_callback", _external = True, _scheme="http")
+    else:
+        redirect_uri = url_for("auth.google_callback", _external = True, _scheme="https")
+        
+    return oauth.google.authorize_redirect(redirect_uri)
+
+@bp.route("/google/callback")
+def google_callback():
+    token = oauth.google.authorize_access_token()
+    user_info = token.get("userinfo")
+    if user_info:
+        user = User.query.filter_by(email=user_info["email"]).first()
+        
+        if not user:
+            username_from_email = user_info["email"].split("@")[0]
+            user = User(
+                email=user_info["email"],
+                username=username_from_email
+                ) #creando el nuevo usuario desde google    
+            db.session.add(user)
+            db.session.commit()
+            
+        login_user(user, remember=True)
+        return redirect(url_for("main.hola"))
+    return redirect(url_for("auth.login"))

@@ -1,5 +1,3 @@
-# app/__init__.py
-
 from flask import Flask
 from config import Config
 from flask_sqlalchemy import SQLAlchemy
@@ -8,10 +6,12 @@ from flask_mail import Mail
 from flask_migrate import Migrate
 import logging
 from logging.handlers import RotatingFileHandler
+from authlib.integrations.flask_client import OAuth
 import os
 
 
 # 1. Crea las instancias de las extensiones
+oauth = OAuth()
 db = SQLAlchemy()
 login_manager = LoginManager()
 login_manager.login_view = 'auth.login'
@@ -27,6 +27,7 @@ def create_app(config_class=Config):
     login_manager.init_app(app)
     mail.init_app(app)
     migrate.init_app(app, db)
+    oauth.init_app(app)
 
     # 3. Importa y registra los Blueprints
     from .main import bp as main_bp
@@ -53,6 +54,13 @@ def create_app(config_class=Config):
         app.logger.setLevel(logging.INFO)
         app.logger.info('MAPAS startup')
 
+    oauth.register(
+        name='google',
+        server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
+        client_id=app.config['GOOGLE_CLIENT_ID'],
+        client_secret=app.config['GOOGLE_CLIENT_SECRET'],
+        client_kwargs={'scope': 'openid email profile'}
+    )
     return app
 
 from app.auth import models
