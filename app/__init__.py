@@ -60,7 +60,8 @@ def create_app(config_class=Config):
         server_metadata_url='https://accounts.google.com/.well-known/openid-configuration',
         client_id=app.config['GOOGLE_CLIENT_ID'],
         client_secret=app.config['GOOGLE_CLIENT_SECRET'],
-        client_kwargs={'scope': 'openid email profile'}
+        client_kwargs={'scope': 'openid email profile'},
+        redirect_uri='https://m-a-p-a.onrender.com/google/callback'
     )
     return app
 
