@@ -53,7 +53,8 @@ def google_login():
         redirect_uri = url_for("auth.google_callback", _external = True, _scheme="http")
     else:
         redirect_uri = url_for("auth.google_callback", _external = True, _scheme="https")
-        
+      
+    print(f"Redirect URI: {redirect_uri}")    
     return oauth.google.authorize_redirect(redirect_uri)
 
 @bp.route("/google/callback")
