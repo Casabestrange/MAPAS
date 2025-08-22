@@ -8,6 +8,7 @@ import logging
 from logging.handlers import RotatingFileHandler
 from authlib.integrations.flask_client import OAuth
 import os
+from werkzeug.middleware.proxy_fix import ProxyFix 
 
 
 # 1. Crea las instancias de las extensiones
@@ -21,7 +22,7 @@ migrate = Migrate()
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
-
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     # 2. Inicializa las extensiones con la app
     db.init_app(app)
     login_manager.init_app(app)
