@@ -50,11 +50,12 @@ def logout():
 @bp.route("/login/google")
 def google_login():
     if current_app.config["DEBUG"]:
-        redirect_uri = url_for("auth.google_callback", _external = True, _scheme="http")
+        redirect_uri = url_for("auth.google_callback", _external=True, _scheme="http")
     else:
-        redirect_uri = url_for("auth.google_callback", _external = True, _scheme="https")
-      
-    print(f"Redirect URI: {redirect_uri}")    
+        # Fuerza la URL exacta que tienes en Google Cloud Console
+        redirect_uri = "https://rn-a-p-a.onrender.com/google/callback"
+    
+    print(f"Redirect URI: {redirect_uri}")
     return oauth.google.authorize_redirect(redirect_uri)
 
 @bp.route("/google/callback")

@@ -7,6 +7,7 @@ load_dotenv(os.path.join(basedir, '.env'))
 
 class Config:
     DEBUG = True
+    PREFERRED_URL_SCHEME = 'https'
     SECRET_KEY = os.environ.get('SECRET_KEY')
    
     SQLALCHEMY_TRACK_MODIFICATIONS = False
