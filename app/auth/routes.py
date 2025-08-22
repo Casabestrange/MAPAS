@@ -49,11 +49,7 @@ def logout():
 
 @bp.route("/login/google")
 def google_login():
-    if current_app.config["DEBUG"]:
-        redirect_uri = url_for("auth.google_callback", _external=True, _scheme="http")
-    else:
-        # Fuerza la URL exacta que tienes en Google Cloud Console
-        redirect_uri = "https://rn-a-p-a.onrender.com/google/callback"
+    redirect_uri = "https://m-a-p-a.onrender.com/google/callback"
     
     print(f"Redirect URI: {redirect_uri}")
     return oauth.google.authorize_redirect(redirect_uri)
@@ -78,10 +74,3 @@ def google_callback():
         return redirect(url_for("main.hola"))
     return redirect(url_for("auth.login"))
 
-@bp.route("/debug/env")
-def debug_env():
-    return {
-        'google_client_id': current_app.config.get('GOOGLE_CLIENT_ID', 'NOT_SET'),
-        'google_client_secret': bool(current_app.config.get('GOOGLE_CLIENT_SECRET')),
-        'debug_mode': current_app.config['DEBUG']
-    }
