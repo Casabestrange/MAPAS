@@ -76,3 +76,11 @@ def google_callback():
         login_user(user, remember=True)
         return redirect(url_for("main.hola"))
     return redirect(url_for("auth.login"))
+
+@bp.route("/debug/env")
+def debug_env():
+    return {
+        'google_client_id': current_app.config.get('GOOGLE_CLIENT_ID', 'NOT_SET'),
+        'google_client_secret': bool(current_app.config.get('GOOGLE_CLIENT_SECRET')),
+        'debug_mode': current_app.config['DEBUG']
+    }
