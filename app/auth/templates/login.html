@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="fullscreen-container">
-    <div class="login-form-container">
+    <div class="login-form-container form-container-wide">
         <h1 class="text-center mb-4">Login</h1>
         <form method="POST" action="">
             {{ form.hidden_tag() }}
@@ -26,8 +26,8 @@
                 <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Sing Up</a></p>
             </div>
             <hr>
-                <a href="{{ url_for('auth.google_login') }}" class="btn btn-custom btn-lg">
-                Iniciar sesión con Google
+                <a href="{{ url_for('auth.google_login') }}" class=" d-grid mt-4 btn btn-custom btn-lg">
+                Sing in with Google
                 </a>
         </form>
     </div>
