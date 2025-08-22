@@ -290,6 +290,32 @@ body.fullscreen-bg {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+.btn-custom {
+    background-color: #661726; /* Color vinotinto */
+    color: #fff;
+    border: none;
+    border-radius: 0.25rem;
+}
+
+.btn-lg {
+    font-size: 1.25rem;
+    padding: 0.75rem 1.5rem;
+}
+
+.google-g-color {
+    background: linear-gradient(
+        to right,
+        #4285f4, /* Azul de Google */
+        #34a853, /* Verde de Google */
+        #fbbc05, /* Amarillo de Google */
+        #ea4335  /* Rojo de Google */
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent; /* Fallback */
+}
+
 /* Línea de Acento */
 .accent-line {
     width: 100px;
