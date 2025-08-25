@@ -18,9 +18,10 @@ login_manager = LoginManager()
 login_manager.login_view = 'auth.login'
 mail = Mail()
 migrate = Migrate()
+app = None
 
 def create_app(config_class=Config):
-    
+    global app
     app = Flask(__name__)
     app.config.from_object(config_class)
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
