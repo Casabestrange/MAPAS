@@ -72,7 +72,7 @@ def google_callback():
                 ) #creando el nuevo usuario desde google    
             db.session.add(user)
             db.session.commit()
-            send_welcome_email(user)
+            send_welcome_email(user, app=current_app)
             
         login_user(user, remember=True)
         return redirect(url_for("main.hola"))
