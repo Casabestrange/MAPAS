@@ -29,7 +29,6 @@ def create_app(config_class=Config):
     mail.init_app(app)
     migrate.init_app(app, db)
     oauth.init_app(app)
-    mail = Mail(app)
 
     # 3. Importa y registra los Blueprints
     from .main import bp as main_bp

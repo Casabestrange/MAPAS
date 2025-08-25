@@ -8,6 +8,6 @@ def send_async_email(app, msg):
         
 def send_welcome_email(user, app):
     msg = Message("¡ Bienvenido a M A P A !", sender=app.config["MAIL_USERNAME"], recipients=[user.email])
-    msg.body = f"¡Hola {user.username}, \n\Gracias por registrarte en nuestra aplicacion. Estamos encatados de tenerte con nosotros!\n\n Saludos, \El equipo de la aplicacion"
+    msg.body = f"¡Hola {user.username}, \n Gracias por registrarte en nuestra aplicacion. Estamos encatados de tenerte con nosotros!\n\n Saludos, El equipo de la aplicacion"
     Thread(target=send_async_email, args=(app, msg)).start()
     
