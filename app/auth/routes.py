@@ -5,7 +5,7 @@ from .models import User
 from . import bp
 from flask_login import current_user, login_user, logout_user
 from app import oauth
-
+from app.email import send_welcome_email
 
 @bp.route("/register", methods =["GET", "POST"])
 def register():
@@ -15,6 +15,9 @@ def register():
         user.set_password(form.password.data)
         db.session.add(user)
         db.session.commit()
+        send_welcome_email(user)
+        
+        flash("¡Tu cuenta ha sido creada exitosamente!", "success")
         return redirect(url_for("main.hola"))
     return render_template("register.html", form=form)
 
@@ -69,6 +72,7 @@ def google_callback():
                 ) #creando el nuevo usuario desde google    
             db.session.add(user)
             db.session.commit()
+            send_welcome_email(user)
             
         login_user(user, remember=True)
         return redirect(url_for("main.hola"))
