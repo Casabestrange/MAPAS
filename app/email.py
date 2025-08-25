@@ -3,7 +3,7 @@ from flask_mail import Message
 from app import mail, app
 
 def send_async_email(app, msg):
-    with app.app_context()
+    with app.app_context():
         mail.send(msg)
         
 def send_welcome_email(user):
