@@ -11,5 +11,5 @@ def send_welcome_email(user):
     from app import app
     msg = Message("¡ Bienvenido a M A P A !", sender=app.config["MAIL_USERNAME"], recipients=[user.email])
     msg.body = f"¡Hola {user.username},\n\nGracias por registrarte en nuestra aplicacion. ¡Estamos encantados de tenerte con nosotros!\n\nSaludos,\nEl equipo de la aplicacion"
-    Thread(target=send_async_email, args=(app, msg)).start()
+    Thread(target=send_async_email, args=(msg)).start()
     
